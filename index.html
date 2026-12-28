@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Xgo Threat Intel Dashboard — Demo v100.0</title>
+<title>Xgo Threat Intel Dashboard — Demo v1000.0</title>
 <style>
   :root{
     --bg:#0f141a; --surface:#161d25; --surface2:#1c2631; --surface3:#2a3644;
@@ -161,8 +161,35 @@
   }
   @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto !important}}
 </style>
+
+<style id="xgo-spec-style">
+/* Xgo new specifications 28 Dec 2026: left scrolling icon rail, phone-first, no horizontal overflow */
+*{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%}
+body{padding-left:56px!important}
+img,svg,canvas,video,iframe{max-width:100%}
+input,select,textarea,button{max-width:100%}
+pre,table{max-width:100%}
+pre{overflow-x:auto}
+.xgo-spec-rail{position:fixed;left:0;right:auto;top:0;bottom:0;width:56px;flex-wrap:nowrap;border-top:0;background:#070b12;border-right:1px solid #1e3a2f;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px calc(10px + env(safe-area-inset-bottom));overflow-y:auto;overflow-x:hidden;z-index:35;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.xgo-spec-rail button{width:46px;min-height:52px;flex:0 0 auto;background:#0d1520;color:#cfe8d8;border:1px solid #234632;border-radius:12px;cursor:pointer;font:inherit;font-size:18px;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 1px}
+.xgo-spec-rail button small{font-size:8px;letter-spacing:.03em;color:#9fb8aa}
+.xgo-spec-rail button:hover,.xgo-spec-rail button:focus-visible{border-color:#5dff9a;outline:none}
+.xgo-spec-rail button.on{background:#14532d;border-color:#5dff9a;color:#fff}
+.xgo-spec-rail button.on small{color:#d7ffe0}
+body>nav:not(.xgo-spec-rail){left:56px!important}
+.tray{left:56px!important}
+.xgo-spec-limits{margin:10px;padding:10px 12px;background:#0a120d;color:#d7ffe0;border:1px solid #1e3a28;border-radius:12px;font-size:13px;line-height:1.45;max-width:calc(100% - 20px);overflow-wrap:break-word}
+.xgo-spec-limits strong{color:#5dff9a}
+.xgo-spec-limits p{margin:4px 0}
+[id]{scroll-margin-top:12px}
+@media print{.xgo-spec-rail{display:none!important}body{padding-left:0!important}body>nav:not(.xgo-spec-rail){left:0!important}}
+</style>
 </head>
 <body>
+<nav class="xgo-spec-rail" aria-label="Sections"><button type="button" data-target="" data-click="" aria-label="Top" class="on" aria-current="true"><span aria-hidden="true">⌂</span><small>Top</small></button><button type="button" data-target="search" data-click="" aria-label="Search"><span aria-hidden="true">⌕</span><small>Search</small></button><button type="button" data-target="overview" data-click="" aria-label="Data"><span aria-hidden="true">▦</span><small>Data</small></button><button type="button" data-target="table" data-click="" aria-label="Table"><span aria-hidden="true">☰</span><small>Table</small></button><button type="button" data-target="learn" data-click="" aria-label="Learn"><span aria-hidden="true">ⓘ</span><small>Learn</small></button><button type="button" data-target="xgo-spec-limits" data-click="" aria-label="Help"><span aria-hidden="true">?</span><small>Help</small></button></nav>
+<section class="xgo-spec-limits" id="xgo-spec-limits" aria-label="Version, honest limits and privacy"><p><strong>Xgo Threat Intel Dashboard v1000.0</strong> — upgraded to the Xgo new specifications (28 Dec 2026): left scrolling icon rail, phone-first layout.</p><p><strong>Honest demo limits:</strong> Demo dashboard with sample indicators only — not live threat intelligence, not a scanner/blocker, and not affiliated with Cisco/Talos; verify anything real with official sources.</p><p><strong>Local / privacy:</strong> Searches/log stay in this page on this device; the only external load is the Google Maps world-view embed shown in the map panel.</p></section>
+
 <a class="skip" href="#search">Skip to search</a>
 <header>
   <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3aa0ff" stroke-width="2" aria-hidden="true" style="vertical-align:-4px"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg> XGO <span>THREAT INTEL</span></div>
@@ -182,7 +209,7 @@
 <main>
   <h1 id="search">Intelligence Search</h1>
   <p class="sub">Look up a sample indicator in the built-in demo dataset. This is a learning demo — it does not check any live threat feed and it cannot detect real threats.</p>
-  <p class="version-line">v100.0 · 16 demo indicators · Demo data only · Press <kbd>/</kbd> to focus search, <kbd>Esc</kbd> to close detail</p>
+  <p class="version-line">v1000.0 · 16 demo indicators · Demo data only · Press <kbd>/</kbd> to focus search, <kbd>Esc</kbd> to close detail</p>
 
   <div class="search-row">
     <input id="q" type="search" placeholder="Search by IP, URL, domain, network owner, or file SHA256…" aria-label="Search by IP, URL, domain, network owner, or file SHA256" autocomplete="off" aria-expanded="false" aria-controls="suggestList">
@@ -744,5 +771,15 @@ window.__renderTable=renderTable;
 window.__filteredRows=filteredRows;
 </script>
 <footer class="xgo-copyright" style="text-align:center;font-size:12px;opacity:.7;padding:12px;">© 2026 Joel Garland / Xgo — All rights reserved. Do not copy, redistribute or use commercially without permission.</footer>
+
+<script id="xgo-spec-rail-js">
+(function(){var rail=document.querySelector('.xgo-spec-rail');if(!rail)return;
+function go(btn){rail.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b===btn);if(b===btn)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
+var clickId=btn.getAttribute('data-click');if(clickId){var c=document.getElementById(clickId);if(c)try{c.click()}catch(e){}}
+var target=btn.getAttribute('data-target');
+if(!target){try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){try{window.scrollTo(0,0)}catch(_){}}return}
+var el=document.getElementById(target);if(el){try{el.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){try{el.scrollIntoView()}catch(_){}}}}
+rail.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){go(b)})});})();
+</script>
 </body>
 </html>
