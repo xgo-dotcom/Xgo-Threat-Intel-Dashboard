@@ -170,6 +170,8 @@ network calls.
 - `index.html` — the whole app (HTML, CSS, JavaScript)
 - `README.md` — this file
 
+Also included in this package: `.editorconfig` · `.gitattributes` · `.github` · `.gitignore` · `404.html` · `BRANCH-PROTECTION.md` · `CHANGELOG.md` · `CODEOWNERS` · `CODE_OF_CONDUCT.md` · `CONTRIBUTING.md` · `LICENSE` · `PRIVACY.md` · `SECURITY.md` · `SUPPORT.md` · `test.js` — support, privacy, security, licence and GitHub permission files where shown. Ask first / pull request only / only moelzy merges; never send passwords, card details or codes.
+
 ## Testing
 
 - `node --check` on the extracted script: pass (no syntax errors)
@@ -196,13 +198,9 @@ network calls.
 - v1.3 re-test, 13 Dec 2026: `node --check` pass; jsdom 15/15 pass — page loads, demo log seeded with 2 entries and labelled "Demo log · simulated entries only", 8 rows render, search for `45.33.32.156` + Fremont detail, ticket demo note, row-click detail, both tabs, no-match search and Clear log all work.
 - v1.2 re-test, 13 Dec 2026: `node --check` pass; jsdom 12/12 pass — page loads, demo log seeded with 2 entries and labelled "Demo log · simulated entries only", search for `45.33.32.156` works and is logged, row click opens the Fremont detail, both tabs switch, close hides detail, Clear log works.
 
-Subscription: A$20/month, in line with Joel's
-affordable catalogue. Suggested GitHub repo (private, after approval):
-`Xgo-Threat-Intel-Dashboard`.
+Subscription: A$20/month via the official Stripe checkout in this package.
 
-**Not published** — v100.0 was built and tested locally only. Not
-pushed to GitHub, Google Drive or Gumroad, and not merged with any
-other app.
+Status (30 Dec 2026): part of the Xgo catalogue on GitHub (ask-first, permission-only; only moelzy merges). Subscription-only via Xgo Premium A$20/month at the official Stripe checkout in this package — no one-off sale. Local upgrades batch for moelzy's approval before pushing. Not merged with any other app.
 
 ---
 © 2026 Joel Garland / Xgo — All rights reserved. Do not copy, redistribute or use commercially without permission.
@@ -233,3 +231,18 @@ Local upgrade to the Xgo new specifications; not published/pushed in this run. S
 - Pay only on Stripe or PayPal checkout — never by bank transfer, gift card or code. No card details are entered in this app.
 - PayPal subscription checkout is still being set up by the owner; the Stripe link above is the live checkout. Owner bank/tax setup stays inside Stripe/PayPal only — never in chat or this repo.
 
+## Add to your phone Home Screen
+
+Open this package's `index.html` in your phone browser, then use **Add to Home Screen** (iPhone Safari: Share button; Android Chrome: browser menu) to keep an Xgo shortcut with the rest of your apps. This is a browser shortcut, not an App Store or Google Play install: it opens the same page, needs the file or hosted page to stay where it is, and does not change the honest demo/starter limits above. It never asks for your password, card details or one-time codes.
+
+
+## Support
+
+See `SUPPORT.md` for how to get help, the honest demo/starter limits, and the permission-only contribution rules (ask first, pull request only, only moelzy merges).
+
+See `PRIVACY.md` for what stays on your device, the external checkout/link rules, and the honest demo/starter limits (ask first, pull request only, only moelzy merges).
+
+
+## Package picture
+
+Xgo Threat Intel Dashboard uses the Xgo realistic professional v4 picture (deep navy/gold, adult presentation, no cartoon/kid look), embedded as the hero/guide picture in `index.html`. Image: AI-generated realistic picture — not a photograph. Honest limits: An original dark threat-intelligence dashboard web app, inspired by the layout Joel shared (a Cisco Talos….
